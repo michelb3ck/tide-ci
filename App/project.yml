@@ -1,0 +1,85 @@
+
+
+name: Tide
+options:
+  bundleIdPrefix: de.tydeapp
+  deploymentTarget:
+    iOS: "18.0"
+    macOS: "15.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    DEVELOPMENT_TEAM: ${TIDE_TEAM_ID}
+    CODE_SIGN_STYLE: Automatic
+packages:
+  TideCore:
+    path: ..
+targets:
+  Tide:
+    type: application
+    platform: iOS
+    sources: [Tide]
+    dependencies:
+
+
+      - package: TideCore
+        product: TideCore
+      - package: TideCore
+        product: TideStore
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: de.tydeapp.tide
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: Tide
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents: YES
+        TARGETED_DEVICE_FAMILY: "1,2"
+        MARKETING_VERSION: "0.1.0"
+        CURRENT_PROJECT_VERSION: "1"
+
+
+
+  TideMac:
+    type: application
+    platform: macOS
+    sources: [Tide]
+    dependencies:
+      - package: TideCore
+        product: TideCore
+      - package: TideCore
+        product: TideStore
+    settings:
+      base:
+        PRODUCT_NAME: Tide
+        PRODUCT_BUNDLE_IDENTIFIER: de.tydeapp.tide
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: Tide
+        MARKETING_VERSION: "0.1.0"
+        CURRENT_PROJECT_VERSION: "1"
+  TideUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [TideUITests]
+    dependencies:
+      - target: Tide
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: de.tydeapp.tide.uitests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_TARGET_NAME: Tide
+schemes:
+  Tide:
+    build:
+      targets:
+        Tide: all
+    test:
+      targets:
+        - TideUITests
+
+
+
+  TideMac:
+    build:
+      targets:
+        TideMac: all
